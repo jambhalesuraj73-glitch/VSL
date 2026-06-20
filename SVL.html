@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Private Confession • Sealed Forever</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght=0,400;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght=400;500;600;700&display=swap');
+    
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at center, #3A0F14 0%, #1A0406 100%);
+    }
+    .font-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    
+    /* Custom Romantic Scrollbar */
+    .custom-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #E8A7A1;
+      border-radius: 10px;
+    }
+
+    /* Heartbeat Animations */
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.08); }
+      40% { transform: scale(1.02); }
+      60% { transform: scale(1.12); }
+    }
+    .animate-pulse-romantic {
+      animation: heartbeat 2s infinite ease-in-out;
+    }
+    .animate-pulse-fast {
+      animation: heartbeat 0.6s infinite ease-in-out;
+    }
+
+    /* Floating background items */
+    .bg-heart {
+      position: absolute;
+      font-size: 16px;
+      color: #E8A7A1;
+      opacity: 0.2;
+      pointer-events: none;
+      animation: floatUp 7s linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(110vh) translateX(0) scale(0.6) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.4; }
+      90% { opacity: 0.4; }
+      100% { transform: translateY(-10vh) translateX(50px) scale(1.2) rotate(360deg); opacity: 0; }
+    }
+
+    /* Concentrated success state hearts */
+    @keyframes cardFloatUp {
+      0% { transform: translateY(50px) scale(0.5); opacity: 0; }
+      20% { opacity: 0.9; }
+      80% { opacity: 0.9; }
+      100% { transform: translateY(-180px) scale(1.3); opacity: 0; }
+    }
+    .success-heart {
+      position: absolute;
+      pointer-events: none;
+      animation: cardFloatUp 3s ease-out infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between relative overflow-hidden select-none px-4 py-6 md:p-8 text-[#FFF0F2]">
+
+  <div id="ambient-container" class="absolute inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+  <header class="w-full max-w-md mx-auto flex justify-between items-start z-20 px-2 pt-2">
+    <div class="flex flex-col gap-1">
+      <div class="text-[9px] font-bold tracking-[0.25em] uppercase text-[#E8A7A1]">Confidential & Forever</div>
+      <div class="flex items-center gap-1.5 text-xs font-serif italic text-white font-medium">
+        <span class="text-[#FF4D6D] text-[11px] animate-pulse">❤️</span> To My Favorite Person
+      </div>
+    </div>
+    
+    <div class="flex flex-col items-end gap-2 text-right">
+      <div class="leading-tight">
+        <span class="block text-[8px] tracking-[0.2em] uppercase font-bold text-[#E8A7A1]">An Eternal Date</span>
+        <span id="header-date" class="text-xs font-medium text-[#FFF0F2]">June 20, 2026</span>
+      </div>
+      <button onclick="toggleAmbientAudio()" id="audio-toggle-btn" class="bg-[#FF4D6D] hover:bg-[#FF758F] text-white rounded-lg px-2.5 py-1 text-[9px] font-bold tracking-widest uppercase flex items-center gap-1.5 transition-all duration-300 shadow-lg shadow-[#FF4D6D]/20">
+        <i data-lucide="volume-2" class="w-3 h-3"></i> Melancholy Lofi
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-grow flex items-center justify-center z-10 my-4">
+    
+    <div id="view-sealed" class="w-full max-w-[390px] bg-[#2A080C]/90 backdrop-blur-md rounded-[32px] p-8 text-center border border-[#FF4D6D]/20 shadow-[0_25px_50px_rgba(0,0,0,0.5)] flex flex-col items-center justify-between min-h-[560px]">
+      <div class="w-full flex flex-col items-center pt-4">
+        <div class="w-16 h-16 bg-[#3A0F14] rounded-full flex items-center justify-center border border-[#FF4D6D]/30 mb-8 animate-pulse-romantic">
+          <i data-lucide="heart" class="w-6 h-6 text-[#FF4D6D] fill-[#FF4D6D] stroke-[1.5]"></i>
+        </div>
+        
+        <p class="text-[10px] tracking-[0.35em] uppercase font-semibold text-[#E8A7A1] mb-5">
+          A Private Confession &bull; Sealed Envelope
+        </p>
+        
+        <h1 class="text-3xl font-serif italic text-white font-medium leading-snug px-2 mb-6">
+          For Someone Very Special...
+        </h1>
+        
+        <div class="space-y-4 text-[14px] text-[#FFF0F2]/80 leading-relaxed max-w-[280px] font-normal px-1">
+          <p>i've replayed this moment in my mind countless times.</p>
+          <p>The truth is simple: you've becaome someone incredibly special to me.</p>
+          <p>Inside this a letter and a quetion that comes straight from my heart.</p>
+        </div>
+      </div>
+
+      <button onclick="transitionTo('letter')" class="w-full bg-gradient-to-r from-[#FF4D6D] to-[#C71F37] hover:from-[#FF758F] hover:to-[#FF4D6D] text-white rounded-full py-4 px-6 flex items-center justify-center gap-2 text-xs font-bold tracking-[0.2em] uppercase transition-all duration-300 shadow-lg shadow-[#FF4D6D]/30">
+        OPEN LETTER <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+      </button>
+    </div>
+
+    <div id="view-letter" class="w-full max-w-[390px] bg-[#2A080C]/90 backdrop-blur-md rounded-[32px] p-7 text-left border border-[#FF4D6D]/20 shadow-[0_25px_50px_rgba(0,0,0,0.5)] hidden flex flex-col justify-between min-h-[580px] relative">
+      
+      <div class="absolute top-6 right-6 border border-dashed border-[#FF4D6D]/40 rounded-xl px-2.5 py-1 text-center rotate-6 select-none bg-[#3A0F14]">
+        <span class="block text-[7px] tracking-widest text-[#E8A7A1] uppercase font-bold leading-none mb-0.5">Pour Toujours</span>
+        <span class="block text-[10px] font-serif italic text-[#FF4D6D] font-bold leading-none">Infinite</span>
+      </div>
+
+      <div class="w-full flex-grow flex flex-col">
+        <div class="space-y-2.5 border-b border-[#FF4D6D]/20 pb-5 mb-5 pt-2">
+          <div class="flex items-baseline text-xs text-[#FFF0F2]/70">
+            <span class="w-12 text-[10px] font-bold tracking-widest uppercase text-[#E8A7A1]">From:</span>
+            <span class="font-serif italic text-[15px] font-medium text-white">Your Secret Admirer</span>
+          </div>
+          <div class="flex items-baseline text-xs text-[#FFF0F2]/70">
+            <span class="w-12 text-[10px] font-bold tracking-widest uppercase text-[#E8A7A1]">To:</span>
+            <span class="font-serif italic text-[15px] font-medium text-[#FF4D6D]">My Forever </span>
+          </div>
+        </div>
+
+        <div class="custom-scroll flex-grow overflow-y-auto max-h-[260px] pr-1 mb-4">
+          <div class="text-[15px] text-[#FFF0F2]/90 leading-relaxed space-y-5 font-normal">
+            <p class="font-serif italic text-base text-white font-medium">To my favorite person,</p>
+            <p>Some people enter our lives and change everything without even trying. You are that person for me.</p>
+            <p>The more I got to know you, the more special you became. Your smile stays on my mind, your happiness matters to me, and every conversation with you becomes a memory I cherish.</p>
+            <p>I've been waiting for the right moment to tell you how I feel, and today feels like that moment.</p>
+            <p>There's something important I've been wanting to ask you...</p>
+            <p class="font-semibold text-[#FF4D6D] tracking-wide">Please Respond to Question Below.</p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center gap-3 text-[#E8A7A1] text-xs py-2 mb-2">
+          <span>✦</span><i data-lucide="heart" class="w-3.5 h-3.5 fill-[#FF4D6D] text-[#FF4D6D]"></i><span>✦</span>
+        </div>
+      </div>
+
+      <button onclick="transitionTo('question')" class="w-full bg-gradient-to-r from-[#FF4D6D] to-[#C71F37] hover:from-[#FF758F] text-white rounded-full py-4 px-6 flex items-center justify-center gap-2 text-xs font-bold tracking-[0.18em] uppercase transition-all duration-300 shadow-md">
+        Unlock The Question 💖
+      </button>
+    </div>
+
+    <div id="view-question" class="w-full max-w-[390px] bg-[#2A080C]/95 backdrop-blur-md rounded-[32px] p-8 text-center border border-[#FF4D6D]/30 shadow-[0_25px_50px_rgba(0,0,0,0.6)] hidden flex flex-col items-center justify-between min-h-[550px] relative">
+      
+      <div class="absolute top-4 left-6 text-base opacity-40">❤️</div>
+      <div class="absolute top-8 right-8 text-sm opacity-30">✨</div>
+
+      <div class="w-full flex flex-col items-center flex-grow justify-center pt-2">
+        <div class="w-40 h-36 relative mb-6 flex items-center justify-center">
+          <div id="romantic-heart-art" class="text-7xl animate-pulse-romantic drop-shadow-[0_0_15px_rgba(255,77,109,0.6)] transition-all duration-300">
+            💝
+          </div>
+        </div>
+
+        <p class="text-[10px] tracking-[0.25em] uppercase font-bold text-[#E8A7A1] mb-2.5">
+          Destiny Calling ✦
+        </p>
+        
+        <h2 class="text-3xl font-serif italic text-white font-semibold px-2 mb-4 leading-snug">
+          Vidya, Can I have you forever?
+        </h2>
+      </div>
+
+      <div class="w-full flex flex-col items-center gap-3 relative min-h-[140px]" id="buttons-hull">
+        
+        <button onclick="confirmAcceptance()" class="w-full bg-gradient-to-r from-[#FF4D6D] to-[#FF758F] hover:from-[#FF758F] hover:to-[#FF4D6D] text-white rounded-full py-4 text-xs font-bold tracking-[0.2em] uppercase flex items-center justify-center gap-2 transition-all duration-300 shadow-lg shadow-[#FF4D6D]/40 z-20 cursor-pointer">
+          YES 💘 ☺
+        </button>
+        
+        <button id="btn-evade" onmouseenter="handleNoRejection()" onclick="handleNoRejection()" class="w-auto bg-[#3A0F14] hover:bg-[#52161C] text-[#FFF0F2] border border-[#FF4D6D]/30 rounded-full px-8 py-2.5 text-xs font-bold tracking-widest uppercase transition-all duration-150 z-30 cursor-pointer shadow-sm">
+          No
+        </button>
+
+        <div id="prompt-pill" class="opacity-0 scale-95 transform transition-all duration-300 pointer-events-none bg-[#FF4D6D]/30 border border-white/40 text-white rounded-full px-4 py-1.5 text-[11px] font-semibold tracking-wide shadow-lg mt-1 z-10">
+          Are you sure? 🥺
+        </div>
+      </div>
+    </div>
+
+    <div id="view-success" class="w-full max-w-[390px] bg-[#2A080C]/90 backdrop-blur-xl rounded-[32px] p-8 text-center border border-[#FF4D6D]/40 shadow-[0_25px_60px_rgba(255,77,109,0.15)] hidden flex flex-col items-center justify-center min-h-[480px] relative overflow-hidden">
+      <div id="card-hearts-container" class="absolute inset-0 pointer-events-none z-0"></div>
+      
+      <div class="z-10 flex flex-col items-center select-none">
+        <div class="text-5xl mb-5 drop-shadow-[0_0_10px_rgba(255,77,109,0.5)] animate-bounce">💖</div>
+        
+        <h2 class="text-6xl font-serif italic text-white font-medium tracking-wide flex items-center justify-center gap-4 mb-6">
+          <span>I</span>
+          <span class="text-5xl not-italic drop-shadow-[0_0_15px_rgba(255,77,109,0.8)]">❤️</span>
+          <span>U</span>
+        </h2>
+        
+        <p class="text-lg font-serif italic text-[#E8A7A1] font-medium max-w-[280px] leading-relaxed mx-auto">
+          Yaay! You Said YES! .
+        </p>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="w-full text-center text-[#E8A7A1]/60 text-[11px] leading-relaxed max-w-xl mx-auto px-4 z-10">
+    <p class="italic mb-2 text-[#FFF0F2]/70">
+      "Every laugh shared, every quiet morning, and every dream discussed has led us to this very moment."
+    </p>
+    <p class="text-[9px] uppercase tracking-[0.22em] font-semibold text-[#FF4D6D]">
+      Bound Forever &bull; Eternal Document Entry
+    </p>
+  </footer>
+
+  <script>
+    let synthPlaying = false;
+    let synthInterval;
+    let cardHeartsInterval;
+    let audioCtx;
+    let noClickCount = 0;
+
+    const guiltPrompts = [
+      "Are you sure? 🥺",
+      "Really? Please think about it! 💔",
+      "Parat Vichar kar... 🌹",
+      "Yevdhi Ghai 🏃‍♂️💨",
+      "Man ja na, please! 😭❤️",
+      "FUN FACT: True love cannot be denied!. Please SAY YES! 🌟"
+    ];
+
+    function transitionTo(screenKey) {
+      playSystemClick();
+      
+      document.getElementById("view-sealed").style.display = "none";
+      document.getElementById("view-letter").style.display = "none";
+      document.getElementById("view-question").style.display = "none";
+      document.getElementById("view-success").style.display = "none";
+
+      if (screenKey === 'sealed') {
+        document.getElementById("view-sealed").style.display = "flex";
+      } else if (screenKey === 'letter') {
+        document.getElementById("view-letter").style.display = "flex";
+      } else if (screenKey === 'question') {
+        document.getElementById("view-question").style.display = "flex";
+        resetEvadeButton();
+      } else if (screenKey === 'success') {
+        document.getElementById("view-success").style.display = "flex";
+        startCardHeartsFlow();
+      }
+    }
+
+    function handleNoRejection() {
+      playSystemClick();
+      dodgeNoButton();
+
+      const pill = document.getElementById("prompt-pill");
+      const currentText = guiltPrompts[Math.min(noClickCount, guiltPrompts.length - 1)];
+      
+      pill.innerText = currentText;
+      pill.style.opacity = "1";
+      pill.style.transform = "scale(1)";
+
+      const heartArt = document.getElementById("romantic-heart-art");
+
+      noClickCount++;
+
+      if (noClickCount >= 1) {
+        heartArt.innerText = "❤️‍🩹";
+        heartArt.classList.remove('animate-pulse-romantic');
+        heartArt.classList.add('animate-pulse-fast');
+      }
+      if (noClickCount >= 3) {
+        heartArt.innerText = "💔";
+        heartArt.style.filter = "grayscale(40%)";
+      }
+    }
+
+    function dodgeNoButton() {
+      const noBtn = document.getElementById("btn-evade");
+      const hull = document.getElementById("buttons-hull");
+      
+      const padding = 16;
+      const rangeX = hull.clientWidth - noBtn.clientWidth - padding;
+      const rangeY = 140; 
+      
+      const randomX = Math.max(padding / 2, Math.floor(Math.random() * rangeX));
+      const randomY = Math.floor(Math.random() * rangeY) - 90; 
+      
+      noBtn.style.position = "absolute";
+      noBtn.style.left = randomX + "px";
+      noBtn.style.top = randomY + "px";
+    }
+
+    function resetEvadeButton() {
+      const noBtn = document.getElementById("btn-evade");
+      noBtn.style.position = "static";
+      noBtn.style.left = "auto";
+      noBtn.style.top = "auto";
+      noClickCount = 0;
+      
+      const pill = document.getElementById("prompt-pill");
+      pill.style.opacity = "0";
+      if(cardHeartsInterval) clearInterval(cardHeartsInterval);
+    }
+
+    function startCardHeartsFlow() {
+      const container = document.getElementById("card-hearts-container");
+      container.innerHTML = ""; 
+      
+      cardHeartsInterval = setInterval(() => {
+        const heartEl = document.createElement("div");
+        heartEl.className = "success-heart";
+        heartEl.innerText = ["❤️", "💖", "🌸", "✨", "💕", "💘"][Math.floor(Math.random() * 6)];
+        
+        heartEl.style.left = Math.random() * 80 + 10 + "%";
+        heartEl.style.bottom = "10%";
+        heartEl.style.fontSize = Math.random() * 12 + 18 + "px";
+        heartEl.style.animationDuration = Math.random() * 1.5 + 1.5 + "s";
+        
+        container.appendChild(heartEl);
+        setTimeout(() => heartEl.remove(), 3000);
+      }, 300);
+    }
+
+    function confirmAcceptance() {
+      const duration = 7 * 1000;
+      const animationEnd = Date.now() + duration;
+      const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 60 };
+
+      function randomInRange(min, max) {
+        return Math.random() * (max - min) + min;
+      }
+
+      const interval = setInterval(function() {
+        const timeLeft = animationEnd - Date.now();
+        if (timeLeft <= 0) return clearInterval(interval);
+        
+        const particleCount = 50 * (timeLeft / duration);
+        confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+        confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+      }, 200);
+
+      transitionTo('success');
+    }
+
+    function toggleAmbientAudio() {
+      const btn = document.getElementById("audio-toggle-btn");
+      if (synthPlaying) {
+        clearInterval(synthInterval);
+        btn.innerHTML = `<i data-lucide="volume-x" class="w-3 h-3"></i> Muted`;
+        btn.style.backgroundColor = "#52161C";
+        synthPlaying = false;
+        lucide.createIcons();
+      } else {
+        synthPlaying = true;
+        btn.innerHTML = `<i data-lucide="volume-2" class="w-3 h-3 animate-pulse"></i> Playing`;
+        btn.style.backgroundColor = "#FF4D6D";
+        lucide.createIcons();
+
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+
+        // Deep, warm chord progressions for a more romantic/lofi tone (Major 7th flavors)
+        const notes = [130.81, 164.81, 196.00, 246.94, 261.63, 329.63, 392.00];
+        synthInterval = setInterval(() => {
+          try {
+            let freq = notes[Math.floor(Math.random() * notes.length)];
+            let osc = audioCtx.createOscillator();
+            let gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.02, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 3.0);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 3.1);
+          } catch(e){}
+        }, 1400);
+      }
+    }
+
+    function playSystemClick() {
+      try {
+        const localCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = localCtx.createOscillator();
+        const gain = localCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(523.25, localCtx.currentTime); // Soft romantic C note
+        osc.frequency.exponentialRampToValueAtTime(783.99, localCtx.currentTime + 0.1);
+        gain.gain.setValueAtTime(0.02, localCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, localCtx.currentTime + 0.1);
+        osc.connect(gain);
+        gain.connect(localCtx.destination);
+        osc.start();
+        osc.stop(localCtx.currentTime + 0.12);
+      } catch (e) { }
+    }
+
+    function generateAmbientRain() {
+      const target = document.getElementById("ambient-container");
+      setInterval(() => {
+        const h = document.createElement("div");
+        h.className = "bg-heart";
+        h.innerText = ["❤️", "💖", "🌸", "✨", "🌹"][Math.floor(Math.random() * 5)];
+        h.style.left = Math.random() * 100 + "vw";
+        h.style.animationDuration = (Math.random() * 4 + 6) + "s";
+        target.appendChild(h);
+        setTimeout(() => h.remove(), 8000);
+      }, 700);
+    }
+
+    window.onload = () => {
+      lucide.createIcons();
+      generateAmbientRain();
+      
+      document.getElementById("header-date").innerText = new Date().toLocaleDateString('en-US', { 
+        month: 'long', 
+        day: 'numeric', 
+        year: 'numeric' 
+      });
+    };
+  </script>
+</body>
+</html>
